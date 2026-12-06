@@ -1,0 +1,10 @@
+async function gas(action, payload) {
+  const res = await fetch('/api/admin', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ pin: adminPin, action, payload })
+  });
+  const j = await res.json();
+  if (!j.ok) throw new Error(j.error || 'Gagal terhubung ke server');
+  return j.data;
+}
