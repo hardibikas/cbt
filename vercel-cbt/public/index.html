@@ -291,11 +291,15 @@ function parseErr(e) {
   if (x) { code = x[1]; m = x[2]; }
   return { code, message: m.replace(/^(Error|Exception):\s*/, '') };
 }
-function api(action, payload) {
-  return new Promise((resolve, reject) => {
-    google.script.run.withSuccessHandler(resolve).withFailureHandler(e => reject(parseErr(e)))
-      .studentRequest(action, Object.assign({ token: S.token }, payload || {}));
+async function api(action, payload) {
+  const res = await fetch('/api/student', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action, payload: Object.assign({ token: S.token }, payload || {}) })
   });
+  const j = await res.json().catch(() => ({ ok: false, error: 'Respon server tidak valid (' + res.status + ')' }));
+  if (!j.ok) throw parseErr(j.error || 'Gagal terhubung ke server');
+  return j.data;
 }
 function show(id) { ['v-boot', 'v-login', 'v-exams', 'v-intro', 'v-exam', 'v-done'].forEach(v => $(v).classList.toggle('hidden', v !== id)); window.scrollTo(0, 0); }
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.add('hidden'), 2600); }
