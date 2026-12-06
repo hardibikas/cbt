@@ -659,7 +659,12 @@ window.addEventListener('online', () => { if (S.active) sync(); });
 
 /* ===================== BOOT ===================== */
 (async function boot() {
-  try { const i = await new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej).studentRequest('info', {})); S.school = i.school_name; $('school').textContent = i.school_name; document.title = i.school_name; } catch (e) { }
+  try {
+    const i = await api('info', {});
+    S.school = i.school_name;
+    $('school').textContent = i.school_name;
+    document.title = i.school_name;
+  } catch (e) {}
   S.token = LS.get('cbt_token');
   if (S.token) await loadExams(); else show('v-login');
 })();
