@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "public",
   "cleanUrls": true,
   "crons": [
     { "path": "/api/cron", "schedule": "0 17 * * *" }
