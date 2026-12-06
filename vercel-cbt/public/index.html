@@ -658,7 +658,16 @@ window.addEventListener('beforeunload', e => { if (S.active && !S.submitting) { 
 window.addEventListener('online', () => { if (S.active) sync(); });
 
 /* ===================== BOOT ===================== */
-try { const i = await api('info', {}); S.school = i.school_name; $('school').textContent = i.school_name; document.title = i.school_name; } catch (e) { }
+;(async function boot() {
+  try {
+    const i = await api('info', {});
+    S.school = i.school_name;
+    $('school').textContent = i.school_name;
+    document.title = i.school_name;
+  } catch (e) {}
+  S.token = LS.get('cbt_token');
+  if (S.token) await loadExams(); else show('v-login');
+})();
 </script>
 </body>
 </html>
